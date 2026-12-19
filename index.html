@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="fr">
-<link rel="apple-touch-icon" href="icon-512.png">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,7 +53,63 @@ section{animation:enter .4s}@keyframes enter{from{opacity:0;transform:translateY
 main{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #foot{margin-top:auto;padding:18px 0 4px;text-align:center;font-size:.8rem;opacity:.75}
 .dove{flex:none;font-size:5.5rem;line-height:1.1;animation:bob 1s ease-in-out infinite alternate}
+
+:root{--edge:#1e3a8a;--line:#c3d3f3}:root.dk{--edge:#064e3b;--line:#2b4d44}
+body{background-image:radial-gradient(var(--line) 1.2px,transparent 1.7px),var(--bg);background-size:26px 26px,auto}
+button{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--line)}
+.go{border:0;box-shadow:0 6px 0 var(--edge);letter-spacing:.05em;text-transform:uppercase}
+.go:active:not(:disabled){transform:translateY(6px);box-shadow:0 0 0 var(--edge)}
+.card{border:2px solid var(--line)}
+.grid{border:3px solid #ffffff55;box-shadow:0 8px 0 var(--edge),0 16px 26px #0b1f4d55}
+.grid>.p{box-shadow:inset 0 -5px 0 #0003,inset 0 3px 0 #fff3}
+.grid>.win{box-shadow:inset 0 -5px 0 #0003,0 0 0 3px #fff,0 0 0 5px #102a63}
+.score{border:2px solid var(--line);border-bottom:5px solid var(--c);box-shadow:0 3px 0 var(--line)}.score.on{border-color:var(--c);box-shadow:0 4px 0 var(--c)}
+.cb .grid>.p::after{content:attr(data-s);display:grid;place-items:center;height:100%;color:#fff;font-weight:700;font-size:1.1rem;text-shadow:0 1px 3px #000a}
+#hud{display:flex;gap:8px;justify-content:center;margin:8px 0}
+#hud b{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px 12px;box-shadow:0 3px 0 var(--line)}
+#menu{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:10px;right:10px;max-width:480px;margin:auto;z-index:6}
+#menu>div{font-weight:700;margin:12px 0 6px;opacity:.7}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.sw2{width:54px;height:30px;border-radius:99px;padding:0;position:relative;background:#9aa6c4;border:0;box-shadow:none}
+.sw2::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw2.on{background:var(--main)}.sw2.on::after{left:27px}
+.seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;box-shadow:none;background:transparent}.seg .on{background:var(--main);color:#fff}
+.chap{margin:14px 0 30px;text-align:center}.chap small{letter-spacing:.2em;opacity:.7}
+.chap h2{font:1.5rem Bungee,sans-serif;color:var(--main);margin:2px 0 46px}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;margin:16px 0 26px}
+.node{width:68px;height:68px;border:0;box-shadow:0 8px 0 var(--edge),0 12px 18px #0b1f4d44;font-size:1.4rem;font-weight:700}
+.node:active:not(:disabled){transform:translateY(6px);box-shadow:0 2px 0 var(--edge)}
+.node:disabled{background:#8a97b8;box-shadow:0 8px 0 #66739a;color:#fff;opacity:1}
+.node.done{background:linear-gradient(#ffd34d,#f5a400);box-shadow:0 8px 0 #b97800;color:#4a2f00}
+.node.cur{animation:ring 1.6s infinite}@keyframes ring{50%{box-shadow:0 8px 0 var(--edge),0 0 0 10px #fff6}}
+.stage i{position:absolute;bottom:-26px;font-style:normal;font-size:.8rem}
+.pin{position:absolute;top:-38px;font-size:1.9rem;animation:bob 1s ease-in-out infinite alternate}
+.goals{display:flex;gap:6px;margin:12px 0}.goals span{flex:1;background:var(--hole);border-radius:12px;padding:8px 2px;font-size:.8rem}
+.stars{font-size:2.2rem;animation:pop .6s}
+.rm *{animation:none!important;transition:none!important}
+
+#game{display:flex;flex-direction:column;min-height:calc(100dvh - 130px)}#board{margin:auto;width:100%}
+#splash{min-height:calc(100dvh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+#mark{width:180px;height:180px;border-radius:46px;background:var(--g);display:grid;place-items:center;margin:0 auto 26px;box-shadow:0 12px 0 var(--edge),0 26px 40px #0b1f4d55;animation:pop .8s cubic-bezier(.2,1.5,.4,1)}
+#mark img{width:136px;height:auto}
+#foot{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.16em;text-transform:uppercase;font-size:.68rem}
+#foot::before,#foot::after{content:'';height:1px;width:34px;background:var(--main);opacity:.5}
+
+#slide h2{font:1.25rem Bungee,sans-serif;color:var(--main);text-align:center;margin:0 0 6px}
+.how{list-style:none;counter-reset:n;padding:0;margin:8px 0 0}
+.how li{counter-increment:n;display:flex;gap:12px;align-items:center;margin:14px 0;line-height:1.35}
+.how li::before{content:counter(n);flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;box-shadow:0 3px 0 var(--edge)}
+#demo{margin:14px auto}
+
+#game{padding-bottom:112px}
+.cloud{max-width:250px;padding:8px 14px;font-size:.85rem;margin-bottom:22px}#steve img{width:84px;height:auto}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:700}.pl i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 0 #0003}
+.code{font:2.4rem Bungee,sans-serif;letter-spacing:.2em;text-align:center;color:var(--main);margin:4px 0 8px}
+#onl input{margin:10px 0;text-transform:uppercase;text-align:center;letter-spacing:.2em}
 </style>
+<link rel="apple-touch-icon" href="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#2563eb">
@@ -62,12 +117,15 @@ main{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-in
 <body>
 <main>
 <header><button id="back" aria-label="Retour" hidden>←</button><span id="brand">Force 4</span><button id="again" aria-label="Rejouer" hidden>↻</button><button id="gear" aria-label="Paramètres">⚙️</button></header>
-<div id="menu" class="card" hidden><button id="snd"></button><button id="lang"></button><button id="theme"></button></div>
-<section id="splash"><div class="logo">Force 4<i>by SZ</i></div><button class="go" id="enter"></button></section>
+<div id="menu" class="card" hidden></div>
+<div id="hud" hidden></div>
+<section id="splash"><div id="mark"></div><div class="logo">Force 4<i>by SZ</i></div></section>
 <section id="slides" hidden><div class="card" id="slide"></div><div class="grid" id="demo" style="max-width:220px" hidden></div><button class="go" id="next"></button></section>
 <section id="setup" hidden>
-<div class="row"><select id="mode"></select></div><div id="players"></div><p id="err" role="alert"></p><button class="go" id="ok"></button></section>
+<div class="row"><select id="mode"></select></div><div id="players"></div><p id="err" role="alert"></p><button class="go" id="ok"></button>
+<div id="onl" hidden><input id="code" maxlength="5" autocomplete="off"><button class="go" id="create"></button><button class="go" id="join"></button></div></section>
 <section id="map" hidden></section>
+<section id="lobby" hidden></section>
 <section id="game" hidden><div class="row" id="scores"></div><div id="status" aria-live="polite"></div><div class="grid" id="board"></div></section>
 <footer id="foot">🕊️ © 2026 The Disciples Think</footer>
 </main>
@@ -79,13 +137,13 @@ const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const T={
-fr:{enter:'Entrer',next:'Suivant',go:'C’est parti',ok:'Valider',modes:['Aventure contre l’IA','2 joueurs','3 joueurs','4 joueurs'],
+fr:{how:['Touchez une colonne : votre pion tombe tout en bas.','Alignez 4 pions de votre couleur, à l’horizontale, à la verticale ou en diagonale.','Chaque alignement de 4 vaut 1 point. Sur une même rangée, il faut 7 pions pour marquer 2 points.','Quand la grille est pleine, celui qui a le plus de points gagne.'],chap:['L’Éveil','L’Épreuve','La Maîtrise'],enter:'Entrer',next:'Suivant',go:'C’est parti',ok:'Valider',modes:['Aventure contre l’IA','2 joueurs','3 joueurs','4 joueurs','En ligne (un téléphone chacun)'],
 slides:[['🎯','Le but','Former le plus d’alignements de 4 pions de votre couleur.'],['👇','Votre tour','Touchez une colonne : le pion tombe tout en bas. Chacun joue à tour de rôle.'],['📐','Les alignements','Horizontal, vertical ou diagonal : chaque 4 vaut 1 point. Sur une même rangée, il faut 7 pions pour marquer 2 points.'],['🏆','La victoire','Quand la grille est pleine, le plus de points gagne.'],['▶️','Démo','Regardez cette diagonale se former.']],
 hello:'Moi c’est Steve Zekeng, votre compagnon de jeu.',luck:n=>`Bonne chance à ${n}. Que la partie commence !`,name:'Prénom du joueur ',err:'Entrez un prénom différent pour chaque joueur.',levels:['Débutant','Intermédiaire','Expert'],step:'Étape ',turn:'Au tour de ',think:'L’IA réfléchit…',ai:'IA',
 lead:['vas-y tu es le Juda de la phase 3 🥳','« Recommande à l’Éternel tes œuvres, et tes projets réussiront. » (Proverbes 16:3)','Quelle vision ! La grille t’obéit 👀','« Tout ce qu’il fait lui réussit. » (Psaumes 1:3)','Tu joues comme un champion 🔥','« Les projets de l’homme diligent ne mènent qu’à l’abondance. » (Proverbes 21:5)','Magnifique stratégie, reste concentré 🎯','« Que celui qui croit être debout prenne garde de tomber. » (1 Corinthiens 10:12)','Personne ne t’arrête aujourd’hui 🚀'],
 low:['Souvient toi du but quinquenal, n’abandonne pas 🥲','« Car sept fois le juste tombe, et il se relève. » (Proverbes 24:16)','La partie n’est pas finie, surprends-nous 💪','« Ne crains rien, car je suis avec toi. » (Ésaïe 41:10)','Un seul bon coup peut tout changer ✨','« Fortifie-toi et prends courage. » (Josué 1:9)','Regarde les diagonales, la porte est là 🔑','« Je puis tout par celui qui me fortifie. » (Philippiens 4:13)','« Le soir arrivent les pleurs, et le matin l’allégresse. » (Psaumes 30:6)','Respire, observe, puis frappe 🧠'],
 win:' remporte la partie !',tie:'Égalité !',get:'Obtenez votre récompense',reward:'Récompense de ',candy:'Cadeau d’encouragement pour ',bible:['Bible Louis Segond','Bible Darby','Bible d’étude','Bible audio','Bible de Jérusalem'],resto:'Une place chez',trip:'Un billet pour un voyage au Cameroun',cont:'Continuer'},
-en:{enter:'Enter',next:'Next',go:'Let’s go',ok:'Confirm',modes:['Adventure vs AI','2 players','3 players','4 players'],
+en:{how:['Tap a column: your piece drops to the bottom.','Line up 4 pieces of your color, across, down or diagonally.','Each line of 4 scores 1 point. In one row, you need 7 pieces to score 2.','When the board is full, the player with the most points wins.'],chap:['The Awakening','The Trial','The Mastery'],enter:'Enter',next:'Next',go:'Let’s go',ok:'Confirm',modes:['Adventure vs AI','2 players','3 players','4 players','Online (one phone each)'],
 slides:[['🎯','The goal','Make the most lines of 4 in your color.'],['👇','Your turn','Tap a column: your piece drops to the bottom. Players take turns.'],['📐','Lines','Across, down or diagonal: each 4 is worth 1 point. In one row, you need 7 pieces to score 2.'],['🏆','Winning','When the board is full, most points wins.'],['▶️','Demo','Watch this diagonal take shape.']],
 hello:'I’m Steve Zekeng, your game companion.',luck:n=>`Good luck to ${n}. Let the game begin!`,name:'First name, player ',err:'Enter a different first name for each player.',levels:['Beginner','Intermediate','Expert'],step:'Stage ',turn:'Your turn, ',think:'The AI is thinking…',ai:'AI',
 lead:['Go on, you are the Judah of phase 3 🥳','“Whatever he does shall prosper.” (Psalm 1:3)','What vision! The board obeys you 👀','“The plans of the diligent surely lead to profit.” (Proverbs 21:5)','You play like a champion 🔥','“Let him who thinks he stands be careful that he doesn’t fall.” (1 Corinthians 10:12)','Great strategy, stay focused 🎯'],
@@ -116,42 +174,41 @@ function steve(msg,ms=4500){
 }
 function show(id){
   screen=id;clearTimeout(timer);clearTimeout(away);$('menu').hidden=$('steve').hidden=$('modal').hidden=true;
-  ['splash','slides','setup','map','game'].forEach(s=>$(s).hidden=s!==id);
-  $('back').hidden=!(id==='map'||id==='game');$('again').hidden=id!=='game';
-  $('brand').hidden=id==='splash';$('foot').hidden=id==='game';window.scrollTo(0,0);
+  ['splash','slides','setup','map','game','lobby'].forEach(s=>$(s).hidden=s!==id);
+  $('back').hidden=!(id==='map'||id==='game'||id==='lobby');$('again').hidden=id!=='game';
+  $('brand').hidden=id==='splash';$('hud').hidden=!(id==='map'||id==='setup');if(!$('hud').hidden)hud();document.querySelector('header').hidden=id==='splash';window.scrollTo(0,0);
 }
 function text(){
   document.documentElement.lang=lang;
-  const fr=lang==='fr';
-  $('lang').textContent=fr?'🌐 English':'🌐 Français';
-  $('theme').textContent=document.documentElement.classList.contains('dk')?(fr?'☀️ Mode clair':'☀️ Light mode'):(fr?'🌙 Mode sombre':'🌙 Dark mode');
-  $('snd').textContent=mute?(fr?'🔇 Son coupé':'🔇 Sound off'):(fr?'🔊 Son activé':'🔊 Sound on');
-  $('enter').textContent=t('enter');$('ok').textContent=t('ok');
+  menu();
+  $('ok').textContent=t('ok');$('create').textContent=lang==='fr'?'Créer un salon':'Create a room';$('join').textContent=lang==='fr'?'Rejoindre':'Join';$('code').placeholder=lang==='fr'?'CODE DU SALON':'ROOM CODE';
   const m=$('mode').value;
-  $('mode').innerHTML=t('modes').map((x,i)=>`<option value="${i?i+1:'ai'}">${x}</option>`).join('');
+  $('mode').innerHTML=t('modes').map((x,i)=>`<option value="${['ai','2','3','4','online'][i]}">${x}</option>`).join('');
   if(m)$('mode').value=m;
   if(screen==='slides')slides();if(screen==='setup')form();if(screen==='map')map();if(screen==='game'&&!over)draw();
 }
 function slides(){
-  const[icon,title,body]=t('slides')[slide],last=slide===t('slides').length-1;
-  $('slide').innerHTML=`<div class="big">${icon}</div><h2>${title}</h2><p>${body}</p><div>${t('slides').map((_,i)=>i===slide?'●':'○').join(' ')}</div>`;
-  $('demo').hidden=!last;$('next').textContent=t(last?'go':'next');
+  $('slide').innerHTML=`<h2>${lang==='fr'?'Comment jouer':'How to play'}</h2><ol class="how">${t('how').map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  $('demo').hidden=false;$('next').textContent=t('go');
 }
 function form(){
-  const m=$('mode').value,n=m==='ai'?1:+m;
+  if(!form.q){form.q=1;if(new URLSearchParams(location.search).get('room'))$('mode').value='online'}
+  const m=$('mode').value,n=m==='ai'||m==='online'?1:+m;
+  $('ok').hidden=m==='online';$('onl').hidden=m!=='online';
+  if(m==='online'&&!$('code').value){const q=new URLSearchParams(location.search).get('room');if(q)$('code').value=q.toUpperCase()}
   $('players').innerHTML=setup.slice(0,n).map((p,i)=>`<div class="card"><input data-i="${i}" maxlength="14" placeholder="${t('name')}${i+1}" value="${esc(p.name)}">${m==='ai'?'':`<div class="row">${COL.map((c,k)=>`<button class="sw${p.col===k?' sel':''}" style="--c:${c}" data-i="${i}" data-k="${k}" aria-label="Couleur ${k+1}"></button>`).join('')}</div>`}</div>`).join('');
 }
 const progKey=()=>'u:'+setup[0].name.trim().toLowerCase();
 const unlocked=()=>load('force4-prog',{})[progKey()]||0;
 function map(){
-  const u=unlocked();
-  $('map').innerHTML=t('levels').map((l,a)=>`<div class="card map"><h2>${l}</h2>${[0,1,2,3,4,5].map(b=>{const s=a*6+b;return`<button class="node" style="margin-left:${[0,70,110,70,0,-70][b]}px" data-s="${s}" aria-label="${t('step')}${b+1}"${s>u?' disabled':''}>${s>u?'🔒':s<u?'⭐':b+1}</button>`}).join('')}</div>`).join('');
+  const u=unlocked(),m=load('f4-meta',{st:{}}),f=lang==='fr';
+  $('map').innerHTML=t('levels').map((l,a)=>`<div class="chap"><small>${f?'CHAPITRE ':'CHAPTER '}${a+1}</small><h2>${t('chap')[a]}</h2>${[0,1,2,3,4,5].map(b=>{const s=a*6+b,cur=s===u,st=m.st[progKey()+':'+s]||1;return`<div class="stage" style="margin-left:${[0,70,110,70,0,-70][b]}px">${cur?'<span class="pin">🕊️</span>':''}<button class="node${cur?' cur':''}${s<u?' done':''}" data-s="${s}"${s>u?' disabled':''}>${s>u?'🔒':b+1}</button>${s<u?`<i>${'⭐'.repeat(st)}</i>`:''}</div>`}).join('')}</div>`).join('');
 }
 function start(){
-  const m=$('mode').value;ai=m==='ai';N=ai?2:+m;
-  P=setup.slice(0,ai?1:N).map(p=>({name:p.name.trim(),col:COL[p.col]}));
-  const names=P.map(p=>p.name).join(', ');
-  if(ai){P[0].col=COL[0];P.push({name:t('ai'),col:COL[1]})}
+  const m=$('mode').value;
+  if(OL&&OL.live){ai=false;N=OL.order.length;P=OL.order.map(id=>({name:OL.r.players[id].n,col:COL[OL.r.players[id].c]}))}
+  else{ai=m==='ai';N=ai?2:+m;P=setup.slice(0,ai?1:N).map(p=>({name:p.name.trim(),col:COL[p.col]}));if(ai){P[0].col=COL[0];P.push({name:t('ai'),col:COL[1]})}}
+  const names=P.filter((_,k)=>!ai||k===0).map(p=>p.name).join(', ');
   [W,H]={2:[8,8],3:[10,9],4:[12,10]}[N];
   g=Array(W*H).fill(-1);turn=0;score=Array(N).fill(0);lines=new Set;memo=[];over=false;busy=true;moves=0;nextTalk=5;talk=0;done=[];
   windows=[];
@@ -161,7 +218,7 @@ function start(){
   }
   const b=$('board');
   b.style.gridTemplateColumns=`repeat(${W},minmax(0,1fr))`;
-  b.style.maxWidth=`max(260px,calc((100vh - 340px) * ${W/H}))`;
+  b.style.maxWidth=`max(260px,calc((100dvh - 330px) * ${W/H}))`;
   b.innerHTML=g.map((_,i)=>`<button data-c="${i%W}" aria-label="Colonne ${i%W+1}"></button>`).join('');
   show('game');draw();steve(t('luck')(names),3000);
   timer=setTimeout(()=>busy=false,1500);
@@ -172,16 +229,15 @@ const made=(i,p)=>{const out=[];for(const w of windows)if(w.includes(i)&&w.every
 function draw(last){
   [...$('board').children].forEach((b,i)=>{
     b.className=(g[i]<0?'':'p')+(lines.has(i)?' win':'')+(i===last?' last':'');
-    b.style.setProperty('--c',g[i]<0?'':P[g[i]].col);
+    b.style.setProperty('--c',g[i]<0?'':P[g[i]].col);b.dataset.s=g[i]<0?'':'●▲■◆'[g[i]];
   });
   $('scores').innerHTML=P.map((p,k)=>`<div class="score${k===turn&&!over?' on':''}" style="--c:${p.col}">${esc(p.name)} : ${score[k]}</div>`).join('');
   $('status').textContent=(ai?`${t('levels')[stage/6|0]} · ${t('step')}${stage%6+1} — `:'')+(over?'':ai&&turn?t('think'):t('turn')+P[turn].name);
 }
 // Un seul joueur par apparition : le dominant, puis la fois suivante le dominé
 function comment(){
-  const max=Math.max(...score),min=Math.min(...score);if(max===min)return false;
-  const k=talk++%2,key=k?'low':'lead';
-  steve(P[score.indexOf(k?min:max)].name+', '+take(lang+key,t(key)));return true;
+  const max=Math.max(...score);if(score.filter(s=>s===max).length!==1||max===Math.min(...score))return false;
+  steve(P[score.indexOf(max)].name+', '+take(lang+'lead',t('lead')));return true;
 }
 function play(c){
   const i=free(c);if(over||i<0)return;
@@ -190,7 +246,7 @@ function play(c){
   four.forEach(w=>{done.push(w);score[p]++;w.forEach(j=>lines.add(j))});
   turn=(turn+1)%N;over=g.every(v=>v>=0);
   if(ai&&p===1)memo.push(features());
-  if(four.length)score[p]>3?sound([392,523,659,880,1175],'square'):sound([660,880,990]);
+  if(four.length){buzz([40,30,80]);score[p]>3?sound([392,523,659,880,1175],'square'):sound([660,880,990])}
   draw(i);
   if(++moves>=nextTalk&&!over&&comment())nextTalk=moves+5+(Math.random()*2|0);
   if(over){if(ai)learn();timer=setTimeout(finish,1200)}
@@ -274,17 +330,18 @@ function choices(html,list){
 function finish(){
   $('steve').hidden=true;
   const max=Math.max(...score),top=P.filter((_,k)=>score[k]===max),win=top.length===1?top[0]:null;
-  const humans=ai?[P[0]]:P,champ=humans.includes(win)?win:null,losers=humans.filter(p=>p!==win),f=lang==='fr';
-  const next=ai&&champ&&stage<17;
+  const humans=ai?[P[0]]:P,champ=humans.includes(win)&&(!OL||!OL.live||P.indexOf(win)===OL.me)?win:null,losers=humans.filter(p=>p!==win),f=lang==='fr';
+  const next=ai&&champ&&stage<17;let stars=0;
+  if(champ){const m=load('f4-meta',{xp:0,coins:0,st:{}}),d=score[0]-(score[1]||0);stars=ai?(d>=6?3:d>=3?2:1):0;m.xp+=20+stars*5;m.coins+=10+stars*5;if(ai){const k=progKey()+':'+stage;m.st[k]=Math.max(m.st[k]||0,stars)}keep('f4-meta',m)}
   if(ai&&champ&&stage===unlocked()){const all=load('force4-prog',{});all[progKey()]=stage+1;keep('force4-prog',all)}
-  const title=`<div class="big">🏆</div><h2>${win?esc(win.name)+t('win'):t('tie')}</h2>`;
-  const end=()=>choices(`<h2>${f?'Et maintenant ?':'What next?'}</h2>`,[
+  const title=`<div class="big">🏆</div>${stars?`<div class="stars">${'⭐'.repeat(stars)}</div>`:''}<h2>${win?esc(win.name)+t('win'):t('tie')}</h2>`;
+  const end=OL&&OL.live?()=>choices(`<h2>${f?'Et maintenant ?':'What next?'}</h2>`,[[f?'Rejouer':'Play again',rematch],[f?'Quitter':'Leave',leaveOL]]):()=>choices(`<h2>${f?'Et maintenant ?':'What next?'}</h2>`,[
     ...(next?[[f?'Étape suivante':'Next stage',()=>{stage++;start()}]]:[]),
     [f?'Rejouer':'Play again',start],
     [f?'Choix des joueurs':'Choose players',()=>{show('setup');form()}]]);
-  const consolation=()=>losers.length?modal(losers.map(p=>`<h2>${t('candy')}${esc(p.name)}</h2>${CANDY}`).join(''),t('cont'),end):end();
+  const consolation=end;
   if(champ){
-    confetti();sound([523,659,784,1047,784,1047],'triangle');
+    confetti();buzz([80,40,80,40,160]);sound([523,659,784,1047,784,1047],'triangle');
     modal(title,t('get'),()=>{confetti();modal(ticket(champ.name),t('cont'),consolation)});
   }else modal(title,t('cont'),consolation);
 }
@@ -298,8 +355,9 @@ setInterval(()=>{
   else if(step===DEMO.length)[12,9,6,3].forEach(i=>cells[i].className='p win');
   step++;
 },450);
-$('enter').onclick=()=>{if(load('force4-seen',0)){show('setup');form()}else{slide=0;show('slides');slides()}};
-$('next').onclick=()=>{if(++slide<t('slides').length)return slides();keep('force4-seen',1);show('setup');form()};
+const enter=()=>{if(screen!=='splash')return;if(load('force4-seen',0)){show('setup');form()}else{slide=0;show('slides');slides()}steve(t('hello'),5000)};
+$('splash').onclick=enter;
+$('next').onclick=()=>{keep('force4-seen',1);show('setup');form()};
 $('players').oninput=e=>setup[e.target.dataset.i].name=e.target.value;
 $('players').onclick=e=>{const{i,k}=e.target.dataset;if(k===undefined)return;const o=setup.find(p=>p.col===+k);if(o)o.col=setup[i].col;setup[i].col=+k;form()};
 $('mode').onchange=form;
@@ -309,18 +367,112 @@ $('ok').onclick=()=>{
   $('err').textContent='';
   if(m==='ai'){map();show('map')}else start();
 };
-$('map').onclick=e=>{const s=e.target.dataset.s;if(s!==undefined){stage=+s;start()}};
-$('board').onclick=e=>{const c=e.target.dataset.c;if(c!==undefined&&!busy)play(+c)};
-$('again').onclick=start;
-$('back').onclick=()=>{if(screen==='game'&&ai){map();show('map')}else{show('setup');form()}};
-$('theme').onclick=()=>{document.documentElement.classList.toggle('dk');text()};
-$('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';text()};
-$('snd').onclick=()=>{mute=!mute;text()};
+$('map').onclick=e=>{
+  const b=e.target.closest('.node');if(!b||b.disabled)return;stage=+b.dataset.s;const f=lang==='fr';
+  choices(`<small>${t('levels')[stage/6|0]}</small><h2>${t('step')}${stage%6+1}</h2><div class="goals"><span>⭐<br>${f?'Victoire':'Win'}</span><span>⭐⭐<br>+3 pts</span><span>⭐⭐⭐<br>+6 pts</span></div>`,[[f?'Jouer':'Play',start],[f?'Fermer':'Close',()=>$('modal').hidden=true]]);
+};
+$('board').onclick=e=>{
+  const c=e.target.dataset.c;if(c===undefined||busy)return;
+  if(OL&&OL.live){if(over||turn!==OL.me||free(+c)<0)return;const n=OL.applied++;play(+c);api(`${OL.code}/moves/${n}`,'PUT',+c).catch(()=>{});return}
+  play(+c);
+};
+$('again').onclick=()=>OL&&OL.live?rematch():start();
+$('back').onclick=()=>{if(OL){leaveOL();return}if(screen==='game'&&ai){map();show('map')}else{show('setup');form()}};
 $('gear').onclick=()=>$('menu').hidden=!$('menu').hidden;
-$('menu').onclick=e=>{if(e.target.closest('button'))$('menu').hidden=true};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#gear'))$('menu').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-text();show('splash');steve(t('hello'),6000);
+let S=Object.assign({sound:1,vib:1,theme:'light',cb:0,rm:0},load('f4-set',{}));
+function applySet(){
+  mute=!S.sound;const r=document.documentElement.classList;
+  r.toggle('dk',S.theme==='dark'||(S.theme==='auto'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches));
+  r.toggle('cb',!!S.cb);r.toggle('rm',!!S.rm);keep('f4-set',S);
+}
+const buzz=ms=>{if(S.vib&&navigator.vibrate)navigator.vibrate(ms)};
+function menu(){
+  const f=lang==='fr',sw=(k,l)=>`<label class="row2"><span>${l}</span><button class="sw2${S[k]?' on':''}" data-k="${k}" role="switch" aria-checked="${!!S[k]}"></button></label>`,
+  seg=(k,v0,o)=>`<div class="seg">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}"${v0===v?' class="on"':''}>${l}</button>`).join('')}</div>`;
+  $('menu').innerHTML=sw('sound',f?'🔊 Effets sonores':'🔊 Sound effects')+sw('vib',f?'📳 Vibrations':'📳 Vibration')
+   +`<div>${f?'Apparence':'Appearance'}</div>`+seg('theme',S.theme,[['auto','Auto'],['light',f?'Clair':'Light'],['dark',f?'Sombre':'Dark']])
+   +`<div>${f?'Langue':'Language'}</div>`+seg('lang',lang,[['fr','Français'],['en','English']])
+   +sw('cb',f?'👁️ Mode daltonien':'👁️ Colorblind mode')+sw('rm',f?'🐢 Réduire les animations':'🐢 Reduce motion');
+}
+$('menu').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;
+  if(k==='lang')lang=v;else if(v!==undefined)S[k]=v;else S[k]=+!S[k];
+  applySet();text();$('menu').hidden=true;
+};
+function hud(){
+  const m=load('f4-meta',{xp:0,coins:0,st:{}}),n=Object.values(m.st).reduce((a,b)=>a+b,0);
+  $('hud').innerHTML=`<b>🔰 ${lang==='fr'?'Niv.':'Lv.'} ${1+(m.xp/100|0)}</b><b>⭐ ${n}</b><b>🪙 ${m.coins}</b>`;
+}
+applySet();
+const DB='https://force4-online-default-rtdb.europe-west1.firebasedatabase.app',L=(a,b)=>lang==='fr'?a:b;
+const rid=()=>Math.random().toString(36).slice(2,10);
+const api=(p,m='GET',b)=>fetch(`${DB}/rooms/${p}.json`,{method:m,cache:'no-store',body:b===undefined?undefined:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const oerr=m=>{$('err').textContent=m},NET=()=>L('Connexion impossible. Vérifiez internet.','Cannot connect. Check your internet.');
+let OL=null;
+function stopOL(){if(OL){clearInterval(OL.timer);OL=null}}
+async function leaveOL(){
+  const o=OL;stopOL();clearTimeout(timer);
+  if(o){try{await api(o.host&&!(o.r&&o.r.start)?o.code:`${o.code}/players/${o.pid}`,'DELETE')}catch(e){}}
+  show('setup');form();
+}
+async function create(){
+  const name=setup[0].name.trim();if(!name)return oerr(L('Entrez votre prénom.','Enter your first name.'));
+  const code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
+  OL={code,pid:rid(),host:true,at:0,applied:0};
+  try{await api(code,'PUT',{host:OL.pid,players:{[OL.pid]:{n:name,c:setup[0].col,t:Date.now()}}})}catch(e){OL=null;return oerr(NET())}
+  oerr('');enterLobby();
+}
+async function join(){
+  const name=setup[0].name.trim(),code=$('code').value.trim().toUpperCase();
+  if(!name)return oerr(L('Entrez votre prénom.','Enter your first name.'));if(!code)return oerr(L('Entrez le code du salon.','Enter the room code.'));
+  let r;try{r=await api(code)}catch(e){return oerr(NET())}
+  if(!r||!r.players)return oerr(L('Salon introuvable.','Room not found.'));
+  if(r.start)return oerr(L('La partie a déjà commencé.','The game has already started.'));
+  const ps=Object.values(r.players);if(ps.length>=4)return oerr(L('Le salon est complet.','The room is full.'));
+  let n=name,k=2;while(ps.some(p=>p.n.toLowerCase()===n.toLowerCase()))n=name+k++;
+  let c=setup[0].col;while(ps.some(p=>p.c===c))c=(c+1)%6;
+  OL={code,pid:rid(),host:false,at:0,applied:0};
+  try{await api(`${code}/players/${OL.pid}`,'PUT',{n,c,t:Date.now()})}catch(e){OL=null;return oerr(NET())}
+  oerr('');enterLobby();
+}
+function enterLobby(){show('lobby');lobbyDraw({players:{}});OL.timer=setInterval(poll,1000);poll()}
+const sorted=r=>Object.keys(r.players).sort((a,b)=>r.players[a].t-r.players[b].t);
+function lobbyDraw(r){
+  const ids=sorted(r);
+  $('lobby').innerHTML=`<div class="card"><small>${L('Code du salon','Room code')}</small><div class="code">${OL.code}</div><button class="go" id="share">${L('Inviter','Invite')}</button></div><div class="card">${ids.map(id=>`<div class="pl"><i style="--c:${COL[r.players[id].c]}"></i>${esc(r.players[id].n)}${id===r.host?' ★':''}${id===OL.pid?L(' (vous)',' (you)'):''}</div>`).join('')}</div>${OL.host?`<button class="go" id="launch"${ids.length<2?' disabled':''}>${ids.length<2?L('Il faut au moins 2 joueurs','At least 2 players needed'):L('Lancer la partie','Start game')}</button>`:`<p style="text-align:center">${L('En attente de l’hôte…','Waiting for the host…')}</p>`}`;
+}
+async function poll(){
+  const o=OL;if(!o||o.wait)return;o.wait=1;
+  try{
+    const r=await api(o.code);if(OL!==o)return;
+    if(!r||!r.players){stopOL();show('setup');form();oerr(L('Le salon a été fermé.','The room was closed.'));return}
+    o.r=r;
+    if(r.start&&r.start.at!==o.at){
+      o.at=r.start.at;o.order=r.start.order;o.me=o.order.indexOf(o.pid);
+      if(o.me<0){stopOL();show('setup');form();return}
+      o.live=true;o.applied=0;start();
+    }else if(!o.live)lobbyDraw(r);
+    else{
+      const mv=Array.isArray(r.moves)?r.moves:Object.keys(r.moves||{}).sort((a,b)=>a-b).map(k=>r.moves[k]);
+      while(o.applied<mv.length&&!over){const c=mv[o.applied++];if(c!=null)play(c)}
+      if(!over&&o.order.some(id=>!r.players[id])){over=true;clearTimeout(timer);modal(`<h2>${L('Un joueur a quitté la partie.','A player left the game.')}</h2>`,L('Quitter','Leave'),leaveOL)}
+    }
+  }catch(e){}finally{if(OL===o)o.wait=0}
+}
+function rematch(){
+  const ids=OL.order.filter(id=>OL.r.players[id]);if(ids.length<2)return;
+  api(OL.code,'PATCH',{moves:null,start:{order:ids,at:Date.now()}}).catch(()=>{});
+}
+$('lobby').onclick=async e=>{
+  if(e.target.id==='share'){const url=location.origin+location.pathname+'?room='+OL.code;
+    try{if(navigator.share)await navigator.share({title:'Force 4',text:L('Rejoins ma partie ! Code : ','Join my game! Code: ')+OL.code,url});else{await navigator.clipboard.writeText(url);e.target.textContent=L('Lien copié','Link copied')}}catch(x){}}
+  if(e.target.id==='launch'&&OL.r)try{await api(OL.code,'PATCH',{moves:null,start:{order:sorted(OL.r),at:Date.now()}})}catch(x){oerr(NET())}
+};
+$('create').onclick=create;$('join').onclick=join;
+$('mark').innerHTML=FACE;
+text();show('splash');setTimeout(enter,2600);
 </script>
 </body>
 </html>
